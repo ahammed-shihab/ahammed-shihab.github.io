@@ -1,76 +1,56 @@
-"use client";
-
-import Link from "next/link";
-import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
-
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-surface-border bg-surface pt-16 pb-8 overflow-hidden">
-      <div className="w-full max-w-[1280px] mx-auto px-margin-sm md:px-margin relative z-10">
-        <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-10">
-          
-          {/* Brand & Mission */}
-          <div className="text-center md:text-left max-w-sm">
-            <Link
-              href="/"
-              className="text-2xl font-bold tracking-tight inline-block mb-4 text-on-surface"
-            >
-              Shihab<span className="text-primary">.</span>
-            </Link>
-            <p className="text-text-muted text-sm leading-relaxed mb-6">
-              Building secure systems and exploring the boundaries of Linux, cybersecurity, and software development.
+    <footer className="border-t border-line">
+      <div className="shell py-10">
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
+          <div>
+            <p className="text-[14px] font-medium tracking-[-0.01em] text-fg">
+              Shihab Ahammed
+            </p>
+            <p className="mt-2 max-w-[34ch] font-mono text-[11px] leading-relaxed tracking-[0.04em] text-fg-3">
+              Root access to knowledge, one shell at a time.
             </p>
           </div>
 
-          {/* Socials */}
-          <div className="flex flex-col items-center md:items-end gap-6">
-            <p className="font-label-caps text-xs tracking-widest text-text-muted">
-              Connect
-            </p>
-            <div className="flex items-center gap-4">
-              <Link
-                href="https://github.com/shihab-ahammed"
-                target="_blank"
-                className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-300"
-                aria-label="GitHub"
+          <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-7 gap-y-3">
+            {[
+              { label: "GitHub", href: "https://github.com/ahammed-shihab" },
+              { label: "LinkedIn", href: "https://www.linkedin.com/in/shihab-ahammed/" },
+              { label: "Instagram", href: "https://www.instagram.com/_laz_yyyy__/" },
+              { label: "Email", href: "mailto:ahammedshihab15@gmail.com" },
+            ].map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.href.startsWith("http") ? "_blank" : undefined}
+                rel={link.href.startsWith("http") ? "noreferrer" : undefined}
+                className="link-underline font-mono text-[11px] uppercase tracking-[0.14em] text-fg-3 transition-colors duration-300 hover:text-fg"
               >
-                <FaGithub size={18} />
-              </Link>
-              <Link
-                href="https://www.linkedin.com/in/shihab-ahammed/"
-                target="_blank"
-                className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-[#0a66c2]/10 hover:text-[#0a66c2] transition-all duration-300"
-                aria-label="LinkedIn"
-              >
-                <FaLinkedin size={18} />
-              </Link>
-              <Link
-                href="https://www.instagram.com/_laz_yyyy__/"
-                target="_blank"
-                className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-[#E1306C]/10 hover:text-[#E1306C] transition-all duration-300"
-                aria-label="Instagram"
-              >
-                <FaInstagram size={18} />
-              </Link>
-              <Link
-                href="mailto:ahammedshihab15@gmail.com"
-                className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-all duration-300"
-                aria-label="Email"
-              >
-                <span className="material-symbols-outlined text-[18px]">mail</span>
-              </Link>
-            </div>
-          </div>
+                {link.label}
+              </a>
+            ))}
+          </nav>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-16 pt-8 border-t border-surface-border flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-label-code text-text-muted">
-          <p>© {year} Shihab Ahammed. All rights reserved.</p>
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>Root access to knowledge, one shell at a time.</span>
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 sm:flex-row sm:items-center">
+          <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-fg-3">
+            © {year} Shihab Ahammed
+          </span>
+          <div className="flex items-center gap-5">
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-fg-3">
+              Built with Next.js
+            </span>
+            <a
+              href="#top"
+              className="group inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-fg-3 transition-colors hover:text-fg"
+            >
+              Top
+              <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5">
+                ↑
+              </span>
+            </a>
           </div>
         </div>
       </div>

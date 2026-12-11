@@ -1,58 +1,67 @@
-import React from "react";
+import Reveal from "@/components/reveal";
+import SectionLabel from "@/components/section-label";
+
+const rows = [
+  {
+    category: "Languages",
+    items: ["C++", "Python", "JavaScript", "TypeScript", "Java", "SQL"],
+  },
+  {
+    category: "Web",
+    items: ["React", "Next.js", "Tailwind CSS", "HTML", "CSS"],
+  },
+  {
+    category: "Security",
+    items: ["Networking", "Wireshark", "Nmap", "Burp Suite", "OWASP Top 10", "CTF"],
+  },
+  {
+    category: "Systems",
+    items: ["Arch Linux", "Fedora", "Kali Linux", "Bash", "Git", "Docker"],
+  },
+  {
+    category: "AI & tooling",
+    items: ["Ollama", "Open WebUI", "Local LLMs", "VS Code"],
+  },
+];
 
 export default function Skills() {
   return (
-    <section className="w-full max-w-[1280px] mx-auto px-margin-sm md:px-margin py-space-xl" id="skills">
-
-      {/* Section header */}
-      <div className="text-center max-w-2xl mx-auto mb-space-xl">
-        <p className="font-label-code text-label-code text-primary-container mb-space-sm">02 — Skills</p>
-        <h2 className="font-headline-lg text-headline-lg text-on-surface font-bold mb-space-xs">Technical skills</h2>
-        <p className="font-body-md text-body-md text-text-muted">Technologies and tools I use to build secure systems and modern applications.</p>
-      </div>
-
-      {/* 3 column grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
-
-        {/* Programming & Dev */}
-        <div className="p-space-lg rounded-xl bg-surface-elevated/80 shadow-sm border border-surface-border/20 flex flex-col gap-space-md">
-          <div>
-            <p className="font-label-caps text-label-caps text-primary-container mb-1">Languages &amp; Frontend</p>
-            <h3 className="font-headline-sm text-headline-sm text-on-surface font-semibold">Programming &amp; Dev</h3>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {["C++", "Python", "Java", "SQL", "HTML", "CSS", "JavaScript", "React", "TypeScript", "Tailwind CSS"].map((skill) => (
-              <span key={skill} className="px-3 py-1.5 rounded-lg bg-surface-container font-label-code text-label-code text-on-surface hover:bg-surface-container-high transition-colors">{skill}</span>
-            ))}
-          </div>
+    <section id="skills" className="border-t border-line">
+      <div className="shell grid grid-cols-1 gap-12 py-20 md:py-28 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-3">
+          <SectionLabel index="02" title="Toolkit" />
         </div>
 
-        {/* Cybersecurity */}
-        <div className="p-space-lg rounded-xl bg-surface-elevated/80 shadow-sm border border-surface-border/20 flex flex-col gap-space-md">
-          <div>
-            <p className="font-label-caps text-label-caps text-secondary mb-1">InfoSec &amp; Networking</p>
-            <h3 className="font-headline-sm text-headline-sm text-on-surface font-semibold">Cybersecurity</h3>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {["Networking", "Linux", "Wireshark", "Nmap", "Burp Suite", "OWASP", "Ethical Hacking"].map((skill) => (
-              <span key={skill} className="px-3 py-1.5 rounded-lg bg-surface-container font-label-code text-label-code text-secondary hover:bg-surface-container-high transition-colors">{skill}</span>
-            ))}
-          </div>
-        </div>
+        <div className="lg:col-span-9">
+          <Reveal>
+            <p className="mb-12 max-w-[52ch] text-[15px] leading-relaxed text-fg-2">
+              The stack I reach for. None of it is exotic — the point is to know
+              a small set of tools deeply enough that they stop getting in the way.
+            </p>
+          </Reveal>
 
-        {/* Tools */}
-        <div className="p-space-lg rounded-xl bg-surface-elevated/80 shadow-sm border border-surface-border/20 flex flex-col gap-space-md">
-          <div>
-            <p className="font-label-caps text-label-caps text-primary-fixed mb-1">Environment &amp; Distros</p>
-            <h3 className="font-headline-sm text-headline-sm text-on-surface font-semibold">Tools &amp; Platforms</h3>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {["Git", "GitHub", "Docker", "VS Code", "Arch Linux", "Fedora", "Kali Linux", "Ollama", "Open WebUI"].map((skill) => (
-              <span key={skill} className="px-3 py-1.5 rounded-lg bg-surface-container font-label-code text-label-code text-on-surface hover:bg-surface-container-high transition-colors">{skill}</span>
+          <ul className="border-t border-line">
+            {rows.map((row, i) => (
+              <Reveal key={row.category} delay={i * 60}>
+                <li className="group grid grid-cols-1 gap-x-8 gap-y-3 border-b border-line py-6 transition-colors duration-300 hover:bg-surface/50 sm:grid-cols-[150px_1fr] sm:py-7">
+                  <span className="eyebrow pt-1 transition-colors duration-300 group-hover:text-accent">
+                    {row.category}
+                  </span>
+                  <div className="flex flex-wrap gap-x-7 gap-y-2">
+                    {row.items.map((item) => (
+                      <span
+                        key={item}
+                        className="text-[14.5px] tracking-[-0.005em] text-fg-2 transition-colors duration-300 group-hover:text-fg"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </li>
+              </Reveal>
             ))}
-          </div>
+          </ul>
         </div>
-
       </div>
     </section>
   );

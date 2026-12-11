@@ -8,7 +8,7 @@ import Contact from "@/components/sections/contact";
 
 export default function Home() {
   return (
-    <div className="flex flex-col w-full relative bg-background min-h-screen">
+    <>
       <Hero />
       <About />
       <Skills />
@@ -16,6 +16,6 @@ export default function Home() {
       <Experience />
       <Blog />
       <Contact />
-    </div>
+    </>
   );
 }
